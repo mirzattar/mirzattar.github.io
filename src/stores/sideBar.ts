@@ -20,6 +20,14 @@ export const useSideBarLocation = create<SideBarLocationState>(set => ({
 	setSideBarLocation: (location) => set({ sideBarLocation: SideBarLocations[ location ] })
 }))
 
+export function isSideBarInline(loc: SideBarLocationsValues): boolean {
+	return (loc === SideBarLocations.Right) || (loc === SideBarLocations.Left)
+}
+
+export function isSideBarBlock(loc: SideBarLocationsValues): boolean {
+	return (loc === SideBarLocations.Top)
+}
+
 // ===============================================
 
 interface SideBarExpandedState {

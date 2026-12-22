@@ -4,7 +4,7 @@ import SideBar from "../components/SideBar"
 import { SideBarLocations, useSideBarLocation, type SideBarLocationsValues } from "../stores/sideBar"
 import type { PropsWithChildren } from "react"
 import Footer from "../components/Footer"
-import { useWidth, Widths } from "../stores/width"
+import { useContentWidth, Widths } from "../stores/contentWidth"
 
 const useStyles = makeStyles({
 	layout: {
@@ -21,8 +21,8 @@ const useStyles = makeStyles({
 		marginInlineEnd: 'auto',
 		padding: '3rem',
 		backgroundColor: tokens.colorNeutralBackground1,
-		boxShadow: tokens.shadow2,
-		borderBlockEndColor: tokens.colorNeutralStroke1,
+		boxShadow: tokens.shadow4,
+		borderBlockEndColor: tokens.colorNeutralStroke4,
 		borderBlockEndStyle: 'solid',
 		borderBlockEndWidth: tokens.strokeWidthThin,
 	},
@@ -57,7 +57,7 @@ export default function PrimaryLayout(props: Props) {
 	const Styles = useStyles()
 	let { sideBarLocation } = useSideBarLocation()
 	sideBarLocation = props.defaultSideBarLocation ?? sideBarLocation
-	const { width } = useWidth()
+	const { width } = useContentWidth()
 
 	const sideBarLocationEnum: Record<SideBarLocationsValues, string> = {
 		'left': Styles.leftSidebar,

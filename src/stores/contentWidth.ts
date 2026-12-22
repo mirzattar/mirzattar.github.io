@@ -14,7 +14,7 @@ interface WidthState {
 	toggleWidth: () => void
 }
 
-export const useWidth = create<WidthState>(set => ({
+export const useContentWidth = create<WidthState>(set => ({
 	width: Widths.Constrained,
 	setWidth: (width) => set(({ width: Widths[ width ] })),
 	toggleWidth: () => set(state => ({ width: state.width === Widths.Constrained ? Widths.Unset : Widths.Constrained }))

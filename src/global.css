@@ -43,3 +43,7 @@ select {
 .fui-FluentProvider {
 	min-height: 100vh;
 }
+
+::selection {
+	background-color: rgba(127 127 127 / .35);
+}
