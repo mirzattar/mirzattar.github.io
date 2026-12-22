@@ -22,10 +22,6 @@ export default defineConfig({
 	root: pagesRoot,
 	publicDir: resolve(import.meta.dirname, 'public'),
 	appType: 'mpa',
-	devtools: {
-		// Remove this `apply` property to enable devtools for build as well
-		apply: 'serve',
-	},
 	plugins: [
 		react(),
 		babel({ presets: [ reactCompilerPreset() ] })
@@ -35,10 +31,7 @@ export default defineConfig({
 		outDir: "../../dist",
 		emptyOutDir: true,
 		rolldownOptions: {
-			input: inputs.length ? inputs : undefined,
-			devtools: {
-				mode: 'full'
-			}
+			input: inputs.length ? inputs : undefined
 		}
 	},
 	resolve: {
