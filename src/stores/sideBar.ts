@@ -12,12 +12,12 @@ export type SideBarLocationsValues = ValueOf<typeof SideBarLocations>
 
 interface SideBarLocationState {
 	sideBarLocation: SideBarLocationsValues
-	setSideBarLocation: (location: keyof typeof SideBarLocations) => void
+	setSideBarLocation: (location: SideBarLocationsValues) => void
 }
 
 export const useSideBarLocation = create<SideBarLocationState>(set => ({
 	sideBarLocation: SideBarLocations.Left,
-	setSideBarLocation: (location) => set({ sideBarLocation: SideBarLocations[ location ] })
+	setSideBarLocation: (location) => set({ sideBarLocation: location })
 }))
 
 export function isSideBarInline(loc: SideBarLocationsValues): boolean {

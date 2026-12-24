@@ -1,10 +1,11 @@
 import { Divider, makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
-import { ArrowFitFilled, ArrowFitInFilled, WeatherMoonFilled, WeatherSunnyFilled } from "@fluentui/react-icons"
+import { ArrowFitFilled, ArrowFitInFilled, ArrowFlowDiagonalUpRightFilled, ArrowStepInDiagonalDownLeftFilled, WeatherMoonFilled, WeatherSunnyFilled } from "@fluentui/react-icons"
 import { STYLE_TOKENS } from "../global"
 import { useContentWidth, Widths } from "../stores/contentWidth"
-import { isSideBarInline, useSideBarExpanded, useSideBarLocation } from "../stores/sideBar"
+import { isSideBarInline, SideBarLocations, useSideBarExpanded, useSideBarLocation } from "../stores/sideBar"
 import { ThemeBindings, useTheme } from "../stores/theme"
 import { SquareButton } from "./SquareButton"
+import { useMediaQuery } from "@uidotdev/usehooks"
 
 const useStyles = makeStyles({
 	root: {
@@ -19,7 +20,7 @@ const useStyles = makeStyles({
 		justifyContent: 'flex-end',
 		alignItems: 'center',
 		gap: '1rem',
-		paddingBlock: '1rem'
+		paddingBlock: tokens.spacingVerticalM
 	},
 	filledBorder: {
 		borderInlineEndColor: tokens.colorNeutralStroke4,
@@ -32,42 +33,79 @@ const useStyles = makeStyles({
 		minWidth: STYLE_TOKENS.SIDEBAR_OFFSET,
 	},
 	blockPosition: {
-		minHeight: STYLE_TOKENS.SIDEBAR_OFFSET,
-		minWidth: '100vw'
+		maxHeight: STYLE_TOKENS.SIDEBAR_OFFSET,
+		minWidth: '100%',
+		flexDirection: 'row',
+		paddingInline: tokens.spacingHorizontalM,
+		borderBlockEndColor: tokens.colorNeutralStroke4,
+		borderBlockEndWidth: tokens.strokeWidthThin,
+		borderBlockEndStyle: 'solid',
 	},
 	toggleBtn: {
 		width: '2rem'
 	},
-	sectionDiv: {
+	divVertical: {
 		maxHeight: 'fit-content',
-		maxWidth: '75%',
-		// marginInline: 'auto'
-	}
+		maxWidth: tokens.spacingHorizontalXL,
+	},
+	divHorizontal: {
+		maxHeight: tokens.spacingVerticalXL,
+		maxWidth: 'fit-content',
+	},
 })
 
 const IconSize = 24
 
 export default function SideBar() {
 	const { sideBarExpanded } = useSideBarExpanded()
-	const { sideBarLocation } = useSideBarLocation()
+	const { sideBarLocation, setSideBarLocation } = useSideBarLocation()
 	const { toggleTheme, theme } = useTheme()
-	const { toggleWidth, width } = useContentWidth()
+	const { toggleWidth, contentWidth: width } = useContentWidth()
 	const Styles = useStyles()
+	const isPortrait = useMediaQuery("(orientation: portrait)")
+
+	const isHorizontal = isPortrait || sideBarLocation === SideBarLocations.Top
 
 	return (
-		<nav data-expanded={ sideBarExpanded.toString() } data-location={ sideBarLocation } className={ mergeClasses(Styles.root, Styles.filledBorder, isSideBarInline(sideBarLocation) ? Styles.inlinePosition : Styles.blockPosition) }>
-			<Divider className={ Styles.sectionDiv } />
-			<SquareButton className={ Styles.toggleBtn } onClick={ toggleTheme }>
-				{ theme === ThemeBindings.light
-					? <WeatherSunnyFilled fontSize={ IconSize } />
-					: <WeatherMoonFilled fontSize={ IconSize } /> }
+		<nav
+			data-expanded={ sideBarExpanded.toString() }
+			data-location={ sideBarLocation }
+			className={ mergeClasses(Styles.root, Styles.filledBorder,
+				isHorizontal
+					? Styles.blockPosition
+					: isSideBarInline(sideBarLocation) && Styles.inlinePosition) }
+		>
+			<Divider
+				className={ isHorizontal ? Styles.divHorizontal : Styles.divVertical }
+				vertical={ isHorizontal }
+			/>
+			<SquareButton
+				className={ Styles.toggleBtn }
+				onClick={ toggleTheme }>
+				{
+					theme === ThemeBindings.light
+						? <WeatherSunnyFilled fontSize={ IconSize } />
+						: <WeatherMoonFilled fontSize={ IconSize } />
+				}
 			</SquareButton>
-			<SquareButton className={ Styles.toggleBtn } onClick={ toggleWidth }>
-				{ width === Widths.Constrained
-					? <ArrowFitFilled fontSize={ IconSize } />
-					: <ArrowFitInFilled fontSize={ IconSize } /> }
-			</SquareButton>
-			<SquareButton className={ Styles.toggleBtn }>L</SquareButton>
+			{ !isPortrait && <>
+				<SquareButton
+					className={ Styles.toggleBtn }
+					onClick={ toggleWidth }>
+					{
+						width === Widths.Constrained
+							? <ArrowFitFilled fontSize={ IconSize } />
+							: <ArrowFitInFilled fontSize={ IconSize } />
+					}
+				</SquareButton>
+				<SquareButton className={ Styles.toggleBtn } onClick={ () => setSideBarLocation(sideBarLocation === "left" ? "top" : "left") }>
+					{
+						(sideBarLocation === "left" || sideBarLocation === "right")
+							? <ArrowFlowDiagonalUpRightFilled fontSize={ IconSize } />
+							: <ArrowStepInDiagonalDownLeftFilled fontSize={ IconSize } />
+					}
+				</SquareButton>
+			</> }
 		</nav >
 	)
 }

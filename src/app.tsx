@@ -4,7 +4,7 @@ import { StrictMode, type PropsWithChildren } from "react"
 
 const useStyles = makeStyles({
 	root: {
-		backgroundColor: tokens.colorNeutralBackground2
+		backgroundColor: tokens.colorNeutralBackground1
 	}
 })
 
@@ -22,3 +22,5 @@ export default function App({ children }: Props) {
 		</StrictMode>
 	)
 }
+
+console.debug("Core app module initiated.")

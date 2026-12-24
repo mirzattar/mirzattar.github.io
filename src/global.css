@@ -26,7 +26,7 @@ body {
 	}
 
 	* {
-		transition-property: color, background-color, border-color, max-width, margin-inline, flex;
+		transition-property: color, background-color, border-color, max-width, margin-block;
 		transition-duration: var(--global-transition-duration);
 		transition-timing-function: ease-out;
 	}

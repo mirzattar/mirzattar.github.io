@@ -9,13 +9,13 @@ export const Widths = {
 export type WidthsValues = ValueOf<typeof Widths>
 
 interface WidthState {
-	width: WidthsValues
+	contentWidth: WidthsValues
 	setWidth: (width: keyof typeof Widths) => void
 	toggleWidth: () => void
 }
 
 export const useContentWidth = create<WidthState>(set => ({
-	width: Widths.Constrained,
-	setWidth: (width) => set(({ width: Widths[ width ] })),
-	toggleWidth: () => set(state => ({ width: state.width === Widths.Constrained ? Widths.Unset : Widths.Constrained }))
+	contentWidth: Widths.Constrained,
+	setWidth: (width) => set(({ contentWidth: Widths[ width ] })),
+	toggleWidth: () => set(state => ({ contentWidth: state.contentWidth === Widths.Constrained ? Widths.Unset : Widths.Constrained }))
 }))
