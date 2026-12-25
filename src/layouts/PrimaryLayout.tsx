@@ -1,16 +1,15 @@
 import { makeStyles, mergeClasses, shorthands, tokens } from "@fluentui/react-components"
-import { STYLE_TOKENS, type ValueOf } from "../global"
-import SideBar from "../components/SideBar"
-import { SideBarLocations, useSideBarLocation, type SideBarLocationsValues } from "../stores/sideBar"
-import { useEffect, type PropsWithChildren } from "react"
-import Footer from "../components/Footer"
-import { useContentWidth, Widths } from "../stores/contentWidth"
 import { useMediaQuery } from "@uidotdev/usehooks"
+import { type PropsWithChildren } from "react"
+import Footer from "../components/Footer"
+import SideBar from "../components/SideBar"
+import { STYLE_TOKENS, type ValueOf } from "../global"
+import { useContentWidth, Widths } from "../stores/contentWidth"
+import { SideBarLocations, useSideBarLocation } from "../stores/sideBar"
 
 const useStyles = makeStyles({
 	layout: {
 		display: 'flex',
-		// minHeight: '100vh',
 		flexDirection: 'column'
 	},
 	content: {
@@ -37,13 +36,9 @@ const useStyles = makeStyles({
 		maxWidth: Widths.Constrained
 	},
 	mainUnconstrainedWidth: {
-		// maxWidth: 'max-content',
 		flex: '1',
 		marginInlineEnd: '0rem',
 	}
-	// bottomSidebar: {
-	// 	flexDirection: 'column-reverse'
-	// },
 })
 
 interface Props extends PropsWithChildren {

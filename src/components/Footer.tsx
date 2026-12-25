@@ -1,7 +1,6 @@
 import { Body1, makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
-import { STYLE_TOKENS } from "../global"
-import { useContentWidth } from "../stores/contentWidth"
 import { useMediaQuery } from "@uidotdev/usehooks"
+import { STYLE_TOKENS } from "../global"
 import { SideBarLocations, useSideBarLocation } from "../stores/sideBar"
 
 const useStyles = makeStyles({
@@ -10,7 +9,6 @@ const useStyles = makeStyles({
 		alignItems: 'center',
 		justifyContent: 'center',
 		backgroundColor: tokens.colorNeutralBackground1,
-		// minHeight: '15vh',
 		paddingInline: tokens.spacingHorizontalXXXL,
 		minHeight: STYLE_TOKENS.SIDEBAR_OFFSET,
 		borderBlockStartStyle: 'solid',

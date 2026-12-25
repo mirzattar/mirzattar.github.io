@@ -1,6 +1,4 @@
-import {
-	Button, makeStyles, mergeClasses, type ButtonProps, type ForwardRefComponent
-} from '@fluentui/react-components'
+import { Button, makeStyles, mergeClasses, type ButtonProps, type ForwardRefComponent } from '@fluentui/react-components'
 import React from 'react'
 
 const useStyles = makeStyles({
@@ -11,18 +9,17 @@ const useStyles = makeStyles({
 	},
 })
 
-export const SquareButton: ForwardRefComponent<ButtonProps> = React.forwardRef(
-	({ className, ...props }, ref) => {
-		const styles = useStyles()
+export const SquareButton: ForwardRefComponent<ButtonProps> = React.forwardRef(({ className, ...props }, ref) => {
+	const styles = useStyles()
 
-		return (
-			<Button
-				ref={ ref }
-				{ ...props }
-				className={ mergeClasses(styles.square, className) }
-			/>
-		)
-	}
+	return (
+		<Button
+			ref={ ref }
+			className={ mergeClasses(styles.square, className) }
+			{ ...props }
+		/>
+	)
+}
 )
 
 SquareButton.displayName = 'SquareButton'

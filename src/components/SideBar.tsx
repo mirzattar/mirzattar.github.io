@@ -1,11 +1,11 @@
 import { Divider, makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
 import { ArrowFitFilled, ArrowFitInFilled, ArrowFlowDiagonalUpRightFilled, ArrowStepInDiagonalDownLeftFilled, WeatherMoonFilled, WeatherSunnyFilled } from "@fluentui/react-icons"
+import { useMediaQuery } from "@uidotdev/usehooks"
 import { STYLE_TOKENS } from "../global"
 import { useContentWidth, Widths } from "../stores/contentWidth"
 import { isSideBarInline, SideBarLocations, useSideBarExpanded, useSideBarLocation } from "../stores/sideBar"
 import { ThemeBindings, useTheme } from "../stores/theme"
 import { SquareButton } from "./SquareButton"
-import { useMediaQuery } from "@uidotdev/usehooks"
 
 const useStyles = makeStyles({
 	root: {
