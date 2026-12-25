@@ -1,5 +1,5 @@
 import { create } from "zustand"
-import type { ValueOf } from "../global"
+import type { ValuesOf } from "../global"
 
 export const SideBarLocations = {
 	Left: "left",
@@ -8,7 +8,7 @@ export const SideBarLocations = {
 	// Bottom: "bottom",
 } as const
 
-export type SideBarLocationsValues = ValueOf<typeof SideBarLocations>
+export type SideBarLocationsValues = ValuesOf<typeof SideBarLocations>
 
 interface SideBarLocationState {
 	sideBarLocation: SideBarLocationsValues

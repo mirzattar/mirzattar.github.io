@@ -1,4 +1,4 @@
-export type ValueOf<T extends Record<PropertyKey, unknown>> = T[keyof T]
+export type ValuesOf<T extends Record<PropertyKey, unknown>> = T[keyof T]
 
 export const STYLE_TOKENS = {
 	MIN_BREAKPOINT: '100ch',

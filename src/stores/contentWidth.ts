@@ -1,12 +1,12 @@
 import { create } from "zustand"
-import { STYLE_TOKENS, type ValueOf } from "../global"
+import { STYLE_TOKENS, type ValuesOf } from "../global"
 
 export const Widths = {
 	Constrained: STYLE_TOKENS.MIN_BREAKPOINT,
 	Unset: 'max-content'
 } as const
 
-export type WidthsValues = ValueOf<typeof Widths>
+export type WidthsValues = ValuesOf<typeof Widths>
 
 interface WidthState {
 	contentWidth: WidthsValues

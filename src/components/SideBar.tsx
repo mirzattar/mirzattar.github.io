@@ -1,27 +1,28 @@
-import { Divider, makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
+import { Divider, makeResetStyles, makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
 import { ArrowFitFilled, ArrowFitInFilled, ArrowFlowDiagonalUpRightFilled, ArrowStepInDiagonalDownLeftFilled, WeatherMoonFilled, WeatherSunnyFilled } from "@fluentui/react-icons"
-import { useMediaQuery } from "@uidotdev/usehooks"
 import { STYLE_TOKENS } from "../global"
+import { useIsPortrait } from "../hooks/useIsPortrait"
 import { useContentWidth, Widths } from "../stores/contentWidth"
 import { isSideBarInline, SideBarLocations, useSideBarExpanded, useSideBarLocation } from "../stores/sideBar"
 import { ThemeBindings, useTheme } from "../stores/theme"
 import { SquareButton } from "./SquareButton"
 
+const useRootStyles = makeResetStyles({
+	backgroundColor: tokens.colorNeutralBackground1,
+	left: 0,
+	top: 0,
+	position: 'fixed',
+	borderInlineEndStyle: 'solid',
+	borderInlineEndWidth: tokens.strokeWidthThin,
+	display: 'flex',
+	flexDirection: 'column',
+	justifyContent: 'flex-end',
+	alignItems: 'center',
+	gap: '1rem',
+	paddingBlock: tokens.spacingVerticalM
+})
+
 const useStyles = makeStyles({
-	root: {
-		backgroundColor: tokens.colorNeutralBackground1,
-		left: 0,
-		top: 0,
-		position: 'fixed',
-		borderInlineEndStyle: 'solid',
-		borderInlineEndWidth: tokens.strokeWidthThin,
-		display: 'flex',
-		flexDirection: 'column',
-		justifyContent: 'flex-end',
-		alignItems: 'center',
-		gap: '1rem',
-		paddingBlock: tokens.spacingVerticalM
-	},
 	filledBorder: {
 		borderInlineEndColor: tokens.colorNeutralStroke4,
 	},
@@ -33,7 +34,7 @@ const useStyles = makeStyles({
 		minWidth: STYLE_TOKENS.SIDEBAR_OFFSET,
 	},
 	blockPosition: {
-		maxHeight: STYLE_TOKENS.SIDEBAR_OFFSET,
+		minHeight: STYLE_TOKENS.SIDEBAR_OFFSET,
 		minWidth: '100%',
 		flexDirection: 'row',
 		paddingInline: tokens.spacingHorizontalM,
@@ -61,8 +62,9 @@ export default function SideBar() {
 	const { sideBarLocation, setSideBarLocation } = useSideBarLocation()
 	const { toggleTheme, theme } = useTheme()
 	const { toggleWidth, contentWidth: width } = useContentWidth()
-	const Styles = useStyles()
-	const isPortrait = useMediaQuery("(orientation: portrait)")
+	const rootClassName = useRootStyles()
+	const styles = useStyles()
+	const isPortrait = useIsPortrait()
 
 	const isHorizontal = isPortrait || sideBarLocation === SideBarLocations.Top
 
@@ -70,17 +72,17 @@ export default function SideBar() {
 		<nav
 			data-expanded={ sideBarExpanded.toString() }
 			data-location={ sideBarLocation }
-			className={ mergeClasses(Styles.root, Styles.filledBorder,
+			className={ mergeClasses(rootClassName, styles.filledBorder,
 				isHorizontal
-					? Styles.blockPosition
-					: isSideBarInline(sideBarLocation) && Styles.inlinePosition) }
+					? styles.blockPosition
+					: isSideBarInline(sideBarLocation) && styles.inlinePosition) }
 		>
 			<Divider
-				className={ isHorizontal ? Styles.divHorizontal : Styles.divVertical }
+				className={ isHorizontal ? styles.divHorizontal : styles.divVertical }
 				vertical={ isHorizontal }
 			/>
 			<SquareButton
-				className={ Styles.toggleBtn }
+				className={ styles.toggleBtn }
 				onClick={ toggleTheme }>
 				{
 					theme === ThemeBindings.light
@@ -90,7 +92,7 @@ export default function SideBar() {
 			</SquareButton>
 			{ !isPortrait && <>
 				<SquareButton
-					className={ Styles.toggleBtn }
+					className={ styles.toggleBtn }
 					onClick={ toggleWidth }>
 					{
 						width === Widths.Constrained
@@ -98,7 +100,7 @@ export default function SideBar() {
 							: <ArrowFitInFilled fontSize={ IconSize } />
 					}
 				</SquareButton>
-				<SquareButton className={ Styles.toggleBtn } onClick={ () => setSideBarLocation(sideBarLocation === "left" ? "top" : "left") }>
+				<SquareButton className={ styles.toggleBtn } onClick={ () => setSideBarLocation(sideBarLocation === "left" ? "top" : "left") }>
 					{
 						(sideBarLocation === "left" || sideBarLocation === "right")
 							? <ArrowFlowDiagonalUpRightFilled fontSize={ IconSize } />

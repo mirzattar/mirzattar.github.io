@@ -4,9 +4,7 @@ import App from '../app.tsx'
 import '../global.css'
 import PrimaryLayout from '../layouts/PrimaryLayout.tsx'
 
-interface Props { }
-
-export default function Index(_props: Props) {
+export default function Index() {
 	return (
 		<PrimaryLayout>
 			<Display as="h1" block>Hello world!</Display>

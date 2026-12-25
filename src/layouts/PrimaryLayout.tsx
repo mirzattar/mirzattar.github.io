@@ -1,26 +1,29 @@
-import { makeStyles, mergeClasses, shorthands, tokens } from "@fluentui/react-components"
-import { useMediaQuery } from "@uidotdev/usehooks"
+import { makeResetStyles, makeStyles, mergeClasses, shorthands, tokens } from "@fluentui/react-components"
 import { type PropsWithChildren } from "react"
 import Footer from "../components/Footer"
 import SideBar from "../components/SideBar"
-import { STYLE_TOKENS, type ValueOf } from "../global"
+import { STYLE_TOKENS, type ValuesOf } from "../global"
+import { useIsPortrait } from "../hooks/useIsPortrait"
 import { useContentWidth, Widths } from "../stores/contentWidth"
 import { SideBarLocations, useSideBarLocation } from "../stores/sideBar"
 
+const useLayoutStyles = makeResetStyles({
+	display: 'flex',
+	flexDirection: 'column'
+})
+
+const useContentStyles = makeResetStyles({
+	display: 'flex',
+	minHeight: '100vh'
+})
+
+const useMainStyles = makeResetStyles({
+	padding: '3rem',
+	backgroundColor: tokens.colorNeutralBackground2,
+	...shorthands.borderColor(tokens.colorNeutralStroke4),
+})
+
 const useStyles = makeStyles({
-	layout: {
-		display: 'flex',
-		flexDirection: 'column'
-	},
-	content: {
-		display: 'flex',
-		minHeight: '100vh'
-	},
-	main: {
-		padding: '3rem',
-		backgroundColor: tokens.colorNeutralBackground2,
-		...shorthands.borderColor(tokens.colorNeutralStroke4),
-	},
 	inlineSidebarOffset: {
 		marginInlineStart: STYLE_TOKENS.SIDEBAR_OFFSET,
 	},
@@ -42,35 +45,38 @@ const useStyles = makeStyles({
 })
 
 interface Props extends PropsWithChildren {
-	defaultSideBarLocation?: ValueOf<typeof SideBarLocations>
+	defaultSideBarLocation?: ValuesOf<typeof SideBarLocations>
 }
 
-export default function PrimaryLayout(props: Props) {
-	const Styles = useStyles()
+export default function PrimaryLayout({ children }: Props) {
+	const layoutClassName = useLayoutStyles()
+	const contentClassName = useContentStyles()
+	const mainClassName = useMainStyles()
+	const styles = useStyles()
 	const { contentWidth } = useContentWidth()
-	const isPortrait = useMediaQuery("(orientation: portrait)")
+	const isPortrait = useIsPortrait()
 	const { sideBarLocation } = useSideBarLocation()
 
 	function sideBarClasses() {
 		let outs = []
-		if (contentWidth === Widths.Unset && !isPortrait && sideBarLocation !== SideBarLocations.Top) outs.push(Styles.inlineSidebarOffset)
-		if (isPortrait || sideBarLocation === SideBarLocations.Top) outs.push(Styles.blockSidebarOffset, Styles.mainUnconstrainedWidth)
-		if (contentWidth === Widths.Constrained && !isPortrait) outs.push(Styles.mainConstrainedWidth)
-		if (contentWidth === Widths.Unset) outs.push(Styles.mainUnconstrainedWidth)
+		if (contentWidth === Widths.Unset && !isPortrait && sideBarLocation !== SideBarLocations.Top) outs.push(styles.inlineSidebarOffset)
+		if (isPortrait || sideBarLocation === SideBarLocations.Top) outs.push(styles.blockSidebarOffset, styles.mainUnconstrainedWidth)
+		if (contentWidth === Widths.Constrained && !isPortrait) outs.push(styles.mainConstrainedWidth)
+		if (contentWidth === Widths.Unset) outs.push(styles.mainUnconstrainedWidth)
 		return outs
 	}
 
 	return (
-		<div id="layout" className={ Styles.layout }>
-			<div id="content" className={ Styles.content }>
+		<div id="layout" className={ layoutClassName }>
+			<div id="content" className={ contentClassName }>
 				<SideBar />
 				<main
 					id="main"
 					className={ mergeClasses(
-						Styles.main,
+						mainClassName,
 						...sideBarClasses(),
-						isPortrait && Styles.blockSidebarOffset
-					) }>{ props.children }</main>
+						isPortrait && styles.blockSidebarOffset
+					) }>{ children }</main>
 			</div>
 			<Footer />
 		</div>
