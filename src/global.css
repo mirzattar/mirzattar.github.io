@@ -44,6 +44,6 @@ select {
 	min-height: 100vh;
 }
 
-::selection {
+/* ::selection {
 	background-color: rgba(127 127 127 / .35);
-}
+} */

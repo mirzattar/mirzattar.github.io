@@ -1,18 +1,29 @@
-import { Body1, Body2, Display } from "@fluentui/react-components"
+import { Body1, Body2, Display, LargeTitle, makeResetStyles, Subtitle1, tokens } from "@fluentui/react-components"
 import { createRoot } from 'react-dom/client'
 
 import PrimaryLayout from '../layouts/PrimaryLayout.tsx'
 
 import App from '../app.tsx'
 import '../global.css'
+import ArticleHeader from "../components/ArticleHeader.tsx"
+
+const useHeadingStyle = makeResetStyles({
+	color: tokens.colorNeutralForegroundOnBrand,
+	fontWeight: 'initial'
+})
 
 export default function Index() {
+	const HeadingStyle = useHeadingStyle()
+
 	return (
 		<PrimaryLayout>
-			<Display as="h1" block>Hello world!</Display>
-			<Body2 as="p" block>Use the buttons on the bottom left to toggle different viewing settings.</Body2>
+			<ArticleHeader>
+				<Display as="h1" block className={ HeadingStyle }>Halo!</Display>
+				<Body2 as="h2" block className={ HeadingStyle }>Nama saya <b>Mirza Attar Fauzie</b></Body2>
+			</ArticleHeader>
+			<Body2 as="p" block>Situs ini masih dalam pembangunan, tetapi silahkan melihat-lihat.</Body2>
 			<br />
-			<Body1 as="p" block>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus magnam quis praesentium repudiandae blanditiis? Maiores sequi velit ducimus, rerum ipsa modi vitae sit debitis maxime repudiandae laboriosam animi, eligendi recusandae.</Body1>
+			<Body1 as="p" block>Gunakan 3 tombol di kiri bawah untuk lihat semua opsi layout yang tersedia.</Body1>
 		</PrimaryLayout>
 	)
 }
