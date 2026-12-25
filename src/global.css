@@ -1,0 +1,49 @@
+html,
+body {
+	padding: 0
+}
+
+*,
+*::after,
+*::before {
+	margin: 0;
+	box-sizing: border-box
+}
+
+@property --global-transition-duration {
+	syntax: "<time>";
+	inherits: false;
+	initial-value: 150ms
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:root {
+		interpolate-size: allow-keywords
+	}
+
+	@view-transition {
+		navigation: auto
+	}
+
+	* {
+		transition-property: color, background-color, border-color, max-width, margin-block;
+		transition-duration: var(--global-transition-duration);
+		transition-timing-function: ease-out;
+	}
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+#root,
+.fui-FluentProvider {
+	min-height: 100vh;
+}
+
+/* ::selection {
+	background-color: rgba(127 127 127 / .35);
+} */
