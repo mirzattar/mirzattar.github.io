@@ -8,7 +8,7 @@ export const SideBarLocations = {
 	Right: "right",
 } as const
 
-const STORE_KEY = 'sidebar-state' as const
+const STORE_KEY = 'sidebar-store' as const
 
 interface SideBarState {
 	sideBarLocation: SideBarLocationsValues

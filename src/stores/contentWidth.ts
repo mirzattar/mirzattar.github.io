@@ -15,6 +15,8 @@ interface ContentWidthState {
 	toggleWidth: () => void
 }
 
+const STORE_KEY = 'contentwidth-store' as const
+
 export const useContentWidth = create<ContentWidthState>()(
 	persist(
 		set => ({
@@ -26,4 +28,7 @@ export const useContentWidth = create<ContentWidthState>()(
 			name: 'content-width',
 			partialize: state => ({ contentWidth: state.contentWidth })
 		}
-	))
+	)
+)
+
+if (typeof window !== 'undefined' && !localStorage.getItem(STORE_KEY)) useContentWidth.setState(useContentWidth.getState())

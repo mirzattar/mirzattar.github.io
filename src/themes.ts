@@ -70,12 +70,8 @@ export const ThemeBindings = {
 	'dark': DarkTheme,
 } as const
 
-export function setThemeStore(value: ThemeKey) {
-	window.localStorage.setItem('theme', value)
-}
-
-export function getThemeStore(): ThemeKey {
-	return (window.localStorage.getItem('theme') as ThemeKey | null) ?? 'light'
+export function getPreferenceTheme(): ThemeValues {
+	return window.matchMedia('(prefers-color-scheme: dark)').matches ? ThemeBindings.dark : ThemeBindings.light
 }
 
 export type ThemeKey = keyof typeof ThemeBindings
