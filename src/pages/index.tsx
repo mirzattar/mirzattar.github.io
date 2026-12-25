@@ -1,8 +1,10 @@
 import { Body1, Body2, Display } from "@fluentui/react-components"
 import { createRoot } from 'react-dom/client'
+
+import PrimaryLayout from '../layouts/PrimaryLayout.tsx'
+
 import App from '../app.tsx'
 import '../global.css'
-import PrimaryLayout from '../layouts/PrimaryLayout.tsx'
 
 export default function Index() {
 	return (

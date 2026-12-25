@@ -1,21 +1,29 @@
 import { create } from "zustand"
+import { persist } from "zustand/middleware"
 import { STYLE_TOKENS, type ValuesOf } from "../global"
 
-export const Widths = {
+export const ContentWidths = {
 	Constrained: STYLE_TOKENS.MIN_BREAKPOINT,
 	Unset: 'max-content'
 } as const
 
-export type WidthsValues = ValuesOf<typeof Widths>
+export type ContentWidthsValues = ValuesOf<typeof ContentWidths>
 
-interface WidthState {
-	contentWidth: WidthsValues
-	setWidth: (width: keyof typeof Widths) => void
+interface ContentWidthState {
+	contentWidth: ContentWidthsValues
+	setWidth: (width: keyof typeof ContentWidths) => void
 	toggleWidth: () => void
 }
 
-export const useContentWidth = create<WidthState>(set => ({
-	contentWidth: Widths.Constrained,
-	setWidth: (width) => set(({ contentWidth: Widths[ width ] })),
-	toggleWidth: () => set(state => ({ contentWidth: state.contentWidth === Widths.Constrained ? Widths.Unset : Widths.Constrained }))
-}))
+export const useContentWidth = create<ContentWidthState>()(
+	persist(
+		set => ({
+			contentWidth: ContentWidths.Constrained,
+			setWidth: (width) => set(({ contentWidth: ContentWidths[ width ] })),
+			toggleWidth: () => set(state => ({ contentWidth: state.contentWidth === ContentWidths.Constrained ? ContentWidths.Unset : ContentWidths.Constrained }))
+		}),
+		{
+			name: 'content-width',
+			partialize: state => ({ contentWidth: state.contentWidth })
+		}
+	))

@@ -4,8 +4,8 @@ import Footer from "../components/Footer"
 import SideBar from "../components/SideBar"
 import { STYLE_TOKENS, type ValuesOf } from "../global"
 import { useIsPortrait } from "../hooks/useIsPortrait"
-import { useContentWidth, Widths } from "../stores/contentWidth"
-import { SideBarLocations, useSideBarLocation } from "../stores/sideBar"
+import { useContentWidth, ContentWidths } from "../stores/contentWidth"
+import { SideBarLocations, useSideBarState } from "../stores/sideBar"
 
 const useLayoutStyles = makeResetStyles({
 	display: 'flex',
@@ -36,7 +36,7 @@ const useStyles = makeStyles({
 		marginInlineEnd: 'auto',
 		borderInlineStyle: 'solid',
 		borderInlineWidth: tokens.strokeWidthThin,
-		maxWidth: Widths.Constrained
+		maxWidth: ContentWidths.Constrained
 	},
 	mainUnconstrainedWidth: {
 		flex: '1',
@@ -49,20 +49,20 @@ interface Props extends PropsWithChildren {
 }
 
 export default function PrimaryLayout({ children }: Props) {
-	const layoutClassName = useLayoutStyles()
+	const { contentWidth } = useContentWidth()
+	const { sideBarLocation } = useSideBarState()
 	const contentClassName = useContentStyles()
+	const isPortrait = useIsPortrait()
+	const layoutClassName = useLayoutStyles()
 	const mainClassName = useMainStyles()
 	const styles = useStyles()
-	const { contentWidth } = useContentWidth()
-	const isPortrait = useIsPortrait()
-	const { sideBarLocation } = useSideBarLocation()
 
 	function sideBarClasses() {
 		let outs = []
-		if (contentWidth === Widths.Unset && !isPortrait && sideBarLocation !== SideBarLocations.Top) outs.push(styles.inlineSidebarOffset)
+		if (contentWidth === ContentWidths.Unset && !isPortrait && sideBarLocation !== SideBarLocations.Top) outs.push(styles.inlineSidebarOffset)
 		if (isPortrait || sideBarLocation === SideBarLocations.Top) outs.push(styles.blockSidebarOffset, styles.mainUnconstrainedWidth)
-		if (contentWidth === Widths.Constrained && !isPortrait) outs.push(styles.mainConstrainedWidth)
-		if (contentWidth === Widths.Unset) outs.push(styles.mainUnconstrainedWidth)
+		if (contentWidth === ContentWidths.Constrained && !isPortrait) outs.push(styles.mainConstrainedWidth)
+		if (contentWidth === ContentWidths.Unset) outs.push(styles.mainUnconstrainedWidth)
 		return outs
 	}
 

@@ -1,7 +1,7 @@
 import { Body1, makeResetStyles, makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
 import { STYLE_TOKENS } from "../global"
 import { useIsPortrait } from "../hooks/useIsPortrait"
-import { SideBarLocations, useSideBarLocation } from "../stores/sideBar"
+import { SideBarLocations, useSideBarState } from "../stores/sideBar"
 
 const useRootStyles = makeResetStyles({
 	display: 'flex',
@@ -25,7 +25,7 @@ export default function Footer() {
 	const rootClassName = useRootStyles()
 	const styles = useStyles()
 	const isPortrait = useIsPortrait()
-	const { sideBarLocation } = useSideBarLocation()
+	const { sideBarLocation } = useSideBarState()
 
 	return <footer id="footer" className={ mergeClasses(rootClassName, !(isPortrait || sideBarLocation === SideBarLocations.Top) && styles.inlineSidebarOffset) }>
 		<Body1 as="span" block><b>mirzattar</b> - Konten dilisensikan di bawah

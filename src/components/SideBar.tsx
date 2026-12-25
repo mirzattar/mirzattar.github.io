@@ -2,9 +2,10 @@ import { Divider, makeResetStyles, makeStyles, mergeClasses, tokens } from "@flu
 import { ArrowFitFilled, ArrowFitInFilled, ArrowFlowDiagonalUpRightFilled, ArrowStepInDiagonalDownLeftFilled, WeatherMoonFilled, WeatherSunnyFilled } from "@fluentui/react-icons"
 import { STYLE_TOKENS } from "../global"
 import { useIsPortrait } from "../hooks/useIsPortrait"
-import { useContentWidth, Widths } from "../stores/contentWidth"
-import { isSideBarInline, SideBarLocations, useSideBarExpanded, useSideBarLocation } from "../stores/sideBar"
-import { ThemeBindings, useTheme } from "../stores/theme"
+import { ContentWidths, useContentWidth } from "../stores/contentWidth"
+import { isSideBarInline, SideBarLocations, useSideBarState } from "../stores/sideBar"
+import { useTheme } from "../stores/theme"
+import { ThemeBindings } from "../themes"
 import { SquareButton } from "./SquareButton"
 
 const useRootStyles = makeResetStyles({
@@ -58,8 +59,7 @@ const useStyles = makeStyles({
 const IconSize = 24
 
 export default function SideBar() {
-	const { sideBarExpanded } = useSideBarExpanded()
-	const { sideBarLocation, setSideBarLocation } = useSideBarLocation()
+	const { sideBarExpanded, sideBarLocation, setSideBarLocation } = useSideBarState()
 	const { toggleTheme, theme } = useTheme()
 	const { toggleWidth, contentWidth: width } = useContentWidth()
 	const rootClassName = useRootStyles()
@@ -95,7 +95,7 @@ export default function SideBar() {
 					className={ styles.toggleBtn }
 					onClick={ toggleWidth }>
 					{
-						width === Widths.Constrained
+						width === ContentWidths.Constrained
 							? <ArrowFitFilled fontSize={ IconSize } />
 							: <ArrowFitInFilled fontSize={ IconSize } />
 					}
