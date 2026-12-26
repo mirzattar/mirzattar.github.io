@@ -1,4 +1,4 @@
-import { Body1, Body2, Display, LargeTitle, makeResetStyles, Subtitle1, tokens } from "@fluentui/react-components"
+import { Body1, Body2, Display, LargeTitle, makeResetStyles, Subtitle1, Title1, tokens } from "@fluentui/react-components"
 import { createRoot } from 'react-dom/client'
 
 import PrimaryLayout from '../layouts/PrimaryLayout.tsx'
