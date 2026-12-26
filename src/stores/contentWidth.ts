@@ -11,8 +11,8 @@ export type ContentWidthsValues = ValuesOf<typeof ContentWidths>
 
 interface ContentWidthState {
 	contentWidth: ContentWidthsValues
-	setWidth: (width: keyof typeof ContentWidths) => void
-	toggleWidth: () => void
+	setContentWidth: (width: keyof typeof ContentWidths) => void
+	toggleContentWidth: () => void
 }
 
 const STORE_KEY = 'contentwidth-store' as const
@@ -21,8 +21,15 @@ export const useContentWidth = create<ContentWidthState>()(
 	persist(
 		set => ({
 			contentWidth: ContentWidths.Constrained,
-			setWidth: (width) => set(({ contentWidth: ContentWidths[ width ] })),
-			toggleWidth: () => set(state => ({ contentWidth: state.contentWidth === ContentWidths.Constrained ? ContentWidths.Unset : ContentWidths.Constrained }))
+			setContentWidth: (width) => {
+				console.debug(`Setting content width to ${ width }`)
+				set(({ contentWidth: ContentWidths[ width ] }))
+			},
+			toggleContentWidth: () => set(state => {
+				const newWidth = state.contentWidth === ContentWidths.Constrained ? ContentWidths.Unset : ContentWidths.Constrained
+				console.debug(`Toggling content width to ${ newWidth }`)
+				return { contentWidth: newWidth }
+			})
 		}),
 		{
 			name: 'content-width',

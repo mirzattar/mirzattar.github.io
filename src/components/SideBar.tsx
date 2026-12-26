@@ -1,12 +1,12 @@
 import { Divider, makeResetStyles, makeStyles, mergeClasses, tokens } from "@fluentui/react-components"
 import { ArrowFitFilled, ArrowFitInFilled, ArrowFlowDiagonalUpRightFilled, ArrowStepInDiagonalDownLeftFilled, WeatherMoonFilled, WeatherSunnyFilled } from "@fluentui/react-icons"
+import type { ComponentProps } from "react"
 import { STYLE_TOKENS } from "../global"
 import { useIsPortrait } from "../hooks/useIsPortrait"
 import { ContentWidths, useContentWidth } from "../stores/contentWidth"
 import { isSideBarInline, SideBarLocations, useSideBarState } from "../stores/sideBar"
 import { useTheme } from "../stores/theme"
 import { SquareButton } from "./SquareButton"
-import type { ComponentProps, PropsWithChildren } from "react"
 
 const useRootStyles = makeResetStyles({
 	backgroundColor: tokens.colorNeutralBackground1,
@@ -18,16 +18,14 @@ const useRootStyles = makeResetStyles({
 	flexDirection: 'column',
 	justifyContent: 'flex-end',
 	alignItems: 'center',
+	display: 'flex',
+	gap: '1rem',
 	paddingBlock: tokens.spacingVerticalM
 })
 
 const useItemsContainerStyle = makeResetStyles({
 	display: 'flex',
 	gap: '1rem',
-})
-
-const useItemsGroupStyle = makeResetStyles({
-	display: 'flex'
 })
 
 const useStyles = makeStyles({
@@ -66,16 +64,15 @@ const useStyles = makeStyles({
 const IconSize = 24
 
 function SideBarItemsGroup({ children, ...props }: ComponentProps<"div">) {
-	const Style = useItemsGroupStyle()
 	return (
-		<div className={ Style } { ...props }>{ children }</div>
+		<div { ...props }>{ children }</div>
 	)
 }
 
 export default function SideBar() {
 	const { sideBarExpanded, sideBarLocation, setSideBarLocation } = useSideBarState()
 	const { toggleTheme, themeKey } = useTheme()
-	const { toggleWidth, contentWidth: width } = useContentWidth()
+	const { toggleContentWidth: toggleWidth, contentWidth: width } = useContentWidth()
 	const rootClassName = useRootStyles()
 	const styles = useStyles()
 	const isPortrait = useIsPortrait()
@@ -87,7 +84,7 @@ export default function SideBar() {
 		<nav
 			data-expanded={ sideBarExpanded.toString() }
 			data-location={ sideBarLocation }
-			className={ mergeClasses(rootClassName, itemsContainerStyle, styles.filledBorder,
+			className={ mergeClasses(rootClassName, styles.filledBorder,
 				isHorizontal
 					? styles.blockPosition
 					: isSideBarInline(sideBarLocation) && styles.inlinePosition) }

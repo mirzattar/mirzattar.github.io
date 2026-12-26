@@ -22,9 +22,15 @@ export default function Index() {
 		<PrimaryLayout>
 			<ArticleHeader>
 				<Display as="h1" block className={ HeadingStyle }>Halo!</Display>
-				<Body2 as="h2" block className={ HeadingStyle }>Nama saya <b>Mirza Attar Fauzie</b></Body2>
+				<Body2 as="h2" block className={ HeadingStyle }>Nama saya <b>Mirza Attar Fauzie</b>, kerap dipanggil <b>Attar</b>.</Body2>
 			</ArticleHeader>
-			<Body2 as="p" block>Saya adalah seorang mahasiswa Universitas Indonesia, jurusan Ilmu Komputer.</Body2>
+			<br />
+			<Body2 as="p" block>Saya adalah seorang mahasiswa Universitas Indonesia, jurusan Ilmu Komputer S1.</Body2>
+			<br />
+			<Title1 as="h2" block>Tentang saya</Title1>
+			<Body2 as="p" block>Saya memiliki pengalaman ekstensif dalam pemrograman berbasis web. Saya juga memiliki pengalaman dalam kepengurusan <abbr title="continuous integration/continuous deployment">CI/CD</abbr>, proyek-proyek <abbr title="free (and) open source">FOSS</abbr>, kolaborasi dalam komunitas, dan kerjasama dan manajemen tim skala kecil sampai menengah.</Body2>
+			<br />
+			<Body2 as="p" block>Saya penutur asli Bahasa Indonesia, dengan kemampuan bahasa Inggris tingkat profesional.</Body2>
 			<br />
 			<Body1 style={ { color: tokens.colorNeutralForeground3 } } as="p" block>Situs ini masih dalam pembangunan, tetapi silahkan melihat-lihat. Gunakan 3 tombol di bilah samping untuk lihat semua opsi layout yang tersedia.</Body1>
 			<br />

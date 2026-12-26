@@ -31,11 +31,21 @@ export const useSideBarState = create<SideBarState>()(
 	persist(
 		set => ({
 			sideBarLocation: SideBarLocations.Left,
-			setSideBarLocation: (location) => set({ sideBarLocation: location }),
-			// ===================================
+			setSideBarLocation: (location) => {
+				console.debug(`Setting sidebar location to ${ location }`)
+				set({ sideBarLocation: location })
+			},
+
 			sideBarExpanded: false,
-			toggleSideBarExpanded: () => set(state => ({ sideBarExpanded: !state.sideBarExpanded })),
-			setSideBarExpanded: (expanded) => set({ sideBarExpanded: expanded })
+			toggleSideBarExpanded: () => set(state => {
+				const newExpansionState = !state.sideBarExpanded
+				console.debug(`Toggling sidebar to ${ newExpansionState }`)
+				return { sideBarExpanded: newExpansionState }
+			}),
+			setSideBarExpanded: (expanded) => {
+				console.debug(`Setting sidebar expansion to ${ expanded }`)
+				set({ sideBarExpanded: expanded })
+			}
 		}),
 		{
 			name: STORE_KEY,

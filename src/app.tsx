@@ -11,6 +11,9 @@ const useStaticStyles = makeStaticStyles({
 	'::selection': {
 		backgroundColor: `oklch(from ${ tokens.colorBrandBackground } l c h / 0.5)`,
 		// color: tokens.colorNeutralForegroundOnBrand
+	},
+	'abbr': {
+		textUnderlineOffset: tokens.spacingVerticalSNudge
 	}
 })
 

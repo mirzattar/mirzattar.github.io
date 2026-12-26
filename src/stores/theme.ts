@@ -14,8 +14,15 @@ export const useTheme = create<ThemeState>()(
 	persist(
 		set => ({
 			themeKey: getPreferenceThemeKey(),
-			toggleTheme: () => set(state => ({ themeKey: state.themeKey === 'light' ? 'dark' : 'light' })),
-			setTheme: (themeKey) => set(() => ({ themeKey }))
+			toggleTheme: () => set(state => {
+				const newTheme = state.themeKey === 'light' ? 'dark' : 'light'
+				console.debug(`Toggling theme to ${ newTheme }`)
+				return { themeKey: newTheme }
+			}),
+			setTheme: (themeKey) => {
+				console.debug(`Setting theme to ${ themeKey }`)
+				set(() => ({ themeKey }))
+			}
 		}),
 		{
 			name: STORE_KEY,
