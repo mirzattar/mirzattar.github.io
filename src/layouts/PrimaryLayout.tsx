@@ -2,10 +2,10 @@ import { makeResetStyles, makeStyles, mergeClasses, shorthands, tokens } from "@
 import { type PropsWithChildren } from "react"
 import Footer from "../components/Footer"
 import SideBar from "../components/SideBar"
-import { STYLE_TOKENS, type ValuesOf } from "../global"
+import { STYLE_TOKENS } from "../global"
 import { useIsPortrait } from "../hooks/useIsPortrait"
-import { useContentWidth, ContentWidths } from "../stores/contentWidth"
-import { SideBarLocations, useSideBarState } from "../stores/sideBar"
+import { useContentWidth, ContentWidths, type ContentWidthsValues } from "../stores/contentWidth"
+import { SideBarLocations, useSideBarState, type SideBarLocationsValues } from "../stores/sideBar"
 
 const useLayoutStyles = makeResetStyles({
 	display: 'flex',
@@ -45,10 +45,19 @@ const useStyles = makeStyles({
 })
 
 interface Props extends PropsWithChildren {
-	defaultSideBarLocation?: ValuesOf<typeof SideBarLocations>
+	defaultSideBarLocation?: SideBarLocationsValues
+	forceSideBarLocation?: boolean
+	defaultContentWidth?: ContentWidthsValues
+	forceContentWidth?: boolean
 }
 
-export default function PrimaryLayout({ children }: Props) {
+export default function PrimaryLayout({
+	children,
+	defaultContentWidth,
+	defaultSideBarLocation,
+	forceContentWidth,
+	forceSideBarLocation
+}: Props) {
 	const { contentWidth } = useContentWidth()
 	const { sideBarLocation } = useSideBarState()
 	const contentClassName = useContentStyles()
@@ -58,12 +67,25 @@ export default function PrimaryLayout({ children }: Props) {
 	const styles = useStyles()
 
 	function sideBarClasses() {
-		let outs = []
-		if (contentWidth === ContentWidths.Unset && !isPortrait && sideBarLocation !== SideBarLocations.Top) outs.push(styles.inlineSidebarOffset)
-		if (isPortrait || sideBarLocation === SideBarLocations.Top) outs.push(styles.blockSidebarOffset, styles.mainUnconstrainedWidth)
-		if (contentWidth === ContentWidths.Constrained && !isPortrait) outs.push(styles.mainConstrainedWidth)
-		if (contentWidth === ContentWidths.Unset) outs.push(styles.mainUnconstrainedWidth)
-		return outs
+		const effectiveContentWidth = forceContentWidth
+			? defaultContentWidth ?? contentWidth
+			: contentWidth
+		const effectiveSideBarLocation = forceSideBarLocation
+			? defaultSideBarLocation ?? sideBarLocation
+			: sideBarLocation
+
+		if (isPortrait) {
+			return [ styles.blockSidebarOffset, styles.mainUnconstrainedWidth ]
+		}
+
+		return [
+			effectiveSideBarLocation === SideBarLocations.Top
+				? styles.blockSidebarOffset
+				: styles.inlineSidebarOffset,
+			effectiveContentWidth === ContentWidths.Constrained
+				? styles.mainConstrainedWidth
+				: styles.mainUnconstrainedWidth
+		]
 	}
 
 	return (
@@ -74,8 +96,7 @@ export default function PrimaryLayout({ children }: Props) {
 					id="main"
 					className={ mergeClasses(
 						mainClassName,
-						...sideBarClasses(),
-						isPortrait && styles.blockSidebarOffset
+						...sideBarClasses()
 					) }>{ children }</main>
 			</div>
 			<Footer />

@@ -6,6 +6,8 @@ import PrimaryLayout from '../layouts/PrimaryLayout.tsx'
 import App from '../app.tsx'
 import '../global.css'
 import ArticleHeader from "../components/ArticleHeader.tsx"
+import { useDocumentTitle } from "../stores/documentTitle.ts"
+
 
 const useHeadingStyle = makeResetStyles({
 	color: tokens.colorNeutralForegroundOnBrand,
@@ -14,6 +16,7 @@ const useHeadingStyle = makeResetStyles({
 
 export default function Index() {
 	const HeadingStyle = useHeadingStyle()
+	useDocumentTitle("index")
 
 	return (
 		<PrimaryLayout>
@@ -21,9 +24,10 @@ export default function Index() {
 				<Display as="h1" block className={ HeadingStyle }>Halo!</Display>
 				<Body2 as="h2" block className={ HeadingStyle }>Nama saya <b>Mirza Attar Fauzie</b></Body2>
 			</ArticleHeader>
-			<Body2 as="p" block>Situs ini masih dalam pembangunan, tetapi silahkan melihat-lihat.</Body2>
+			<Body2 as="p" block>Saya adalah seorang mahasiswa Universitas Indonesia, jurusan Ilmu Komputer.</Body2>
 			<br />
-			<Body1 as="p" block>Gunakan 3 tombol di kiri bawah untuk lihat semua opsi layout yang tersedia.</Body1>
+			<Body1 style={ { color: tokens.colorNeutralForeground3 } } as="p" block>Situs ini masih dalam pembangunan, tetapi silahkan melihat-lihat. Gunakan 3 tombol di bilah samping untuk lihat semua opsi layout yang tersedia.</Body1>
+			<br />
 		</PrimaryLayout>
 	)
 }

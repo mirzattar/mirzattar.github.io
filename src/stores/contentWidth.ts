@@ -31,4 +31,4 @@ export const useContentWidth = create<ContentWidthState>()(
 	)
 )
 
-if (typeof window !== 'undefined' && !localStorage.getItem(STORE_KEY)) useContentWidth.setState(useContentWidth.getState())
+if (!localStorage.getItem(STORE_KEY)) useContentWidth.setState(useContentWidth.getState())

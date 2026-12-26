@@ -49,4 +49,4 @@ export const useSideBarState = create<SideBarState>()(
 
 export type SideBarLocationsValues = ValuesOf<typeof SideBarLocations>
 
-if (typeof window !== 'undefined' && !localStorage.getItem(STORE_KEY)) useSideBarState.setState(useSideBarState.getState())
+if (!localStorage.getItem(STORE_KEY)) useSideBarState.setState(useSideBarState.getState())

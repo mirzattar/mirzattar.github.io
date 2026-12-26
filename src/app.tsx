@@ -1,6 +1,7 @@
 import { FluentProvider, makeResetStyles, makeStaticStyles, tokens } from "@fluentui/react-components"
 import { StrictMode, type PropsWithChildren } from "react"
 import { useTheme } from "./stores/theme"
+import { ThemeBindings } from "./themes"
 
 const useRootStyles = makeResetStyles({
 	backgroundColor: tokens.colorNeutralBackground1
@@ -14,7 +15,8 @@ const useStaticStyles = makeStaticStyles({
 })
 
 export default function App({ children }: PropsWithChildren) {
-	const { theme } = useTheme()
+	const themeKey = useTheme(state => state.themeKey)
+	const theme = ThemeBindings[ themeKey ]
 	const rootClassName = useRootStyles()
 	useStaticStyles()
 
