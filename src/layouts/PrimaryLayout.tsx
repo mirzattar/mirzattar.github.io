@@ -19,7 +19,7 @@ const useContentStyles = makeResetStyles({
 
 const useMainStyles = makeResetStyles({
 	padding: '3rem',
-	backgroundColor: tokens.colorNeutralBackground2,
+	backgroundColor: tokens.colorNeutralBackground3,
 	...shorthands.borderColor(tokens.colorNeutralStroke4),
 })
 

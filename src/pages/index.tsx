@@ -1,11 +1,12 @@
-import { Body1, Body2, Display, LargeTitle, makeResetStyles, Subtitle1, Title1, tokens } from "@fluentui/react-components"
+import { Body2, Display, makeResetStyles, Title1, tokens } from "@fluentui/react-components"
 import { createRoot } from 'react-dom/client'
 
 import PrimaryLayout from '../layouts/PrimaryLayout.tsx'
 
 import App from '../app.tsx'
-import '../global.css'
 import ArticleHeader from "../components/ArticleHeader.tsx"
+import ProjectsCarousel from "../components/ProjectsCarousel.tsx"
+import '../global.css'
 import { useDocumentTitle } from "../stores/documentTitle.ts"
 
 
@@ -32,8 +33,8 @@ export default function Index() {
 			<br />
 			<Body2 as="p" block>Saya penutur asli Bahasa Indonesia, dengan kemampuan bahasa Inggris tingkat profesional.</Body2>
 			<br />
-			<Body1 style={ { color: tokens.colorNeutralForeground3 } } as="p" block>Situs ini masih dalam pembangunan, tetapi silahkan melihat-lihat. Gunakan 3 tombol di bilah samping untuk lihat semua opsi layout yang tersedia.</Body1>
-			<br />
+			<Title1 as="h2" block>Proyek-proyek</Title1>
+			<ProjectsCarousel />
 		</PrimaryLayout>
 	)
 }
